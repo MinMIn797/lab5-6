@@ -1,0 +1,22 @@
+name: Python CI Pipeline
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    container:
+      image: python:3.13
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          pip install poetry
+          poetry install
+      - name: Build project
+        run: poetry build
+      - name: Run unit tests
+        run: poetry run pytest
